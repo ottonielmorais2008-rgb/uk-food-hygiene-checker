@@ -67,11 +67,12 @@ npm run dev        # http://localhost:5173
 - **Rating logic**: all FHRS scores and FHIS outcomes, and the text shown for each.
 - **UI** (Testing Library): debounced search makes a single request, count announcement, empty, loading, network, API, server and timeout states, retry, load more (including a failed load more), ignoring a slow response to an old search, keyboard-only use.
 - **Accessibility**: axe-core (WCAG 2.0 and 2.1 A and AA rules plus best practices) runs on the page in its empty, results, no-results, error and load-more states, with no violations.
+- **Live check**: axe-core was also run in headless Chrome against the deployed site, including colour contrast, on the initial page, results, after "Load more", Scottish results, no results and the offline error state. Result: 0 violations in all six states.
 
 **Not yet tested:**
 
 - A manual screen-reader pass (for example NVDA or VoiceOver).
-- Colour contrast inside the unit tests: jsdom cannot compute it, so contrast is not covered by the automated tests above.
+- Colour contrast inside the unit tests: jsdom cannot compute it, so contrast is only covered by the live axe check above.
 - Real-device and Safari/Firefox testing.
 
 ## Project layout
